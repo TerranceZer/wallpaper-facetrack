@@ -1,0 +1,210 @@
+:root {
+  font-family: 'Segoe UI', sans-serif;
+  color: #f4efe7;
+  background:
+    radial-gradient(circle at top, rgba(123, 168, 255, 0.25), transparent 36%),
+    linear-gradient(180deg, #07111f 0%, #0f2038 48%, #1a2943 100%);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+.scene-shell {
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.scene {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 18%, rgba(240, 243, 255, 0.22), transparent 10%),
+    linear-gradient(180deg, rgba(5, 9, 18, 0.2), rgba(6, 12, 25, 0.5));
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+}
+
+.layer-back {
+  background:
+    radial-gradient(circle at 50% 20%, rgba(255, 0, 230, 0.25), transparent 20%),
+    radial-gradient(circle at 18% 30%, rgba(0, 245, 255, 0.16), transparent 16%),
+    radial-gradient(circle at 82% 35%, rgba(95, 40, 255, 0.18), transparent 14%),
+    linear-gradient(180deg, rgba(7, 11, 23, 0.92), rgba(7, 10, 21, 0.98));
+}
+
+.layer-mid {
+  display: grid;
+  place-items: center;
+  opacity: 0.98;
+}
+
+.layer-front::before,
+.layer-front::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.layer-front::before {
+  background:
+    radial-gradient(circle at 50% 12%, rgba(255, 255, 255, 0.15), transparent 12%),
+    radial-gradient(circle at 50% 52%, rgba(255, 0, 221, 0.18), transparent 30%);
+  mix-blend-mode: screen;
+}
+
+.layer-front::after {
+  background:
+    linear-gradient(180deg, rgba(5, 8, 18, 0) 45%, rgba(5, 8, 18, 0.34) 78%, rgba(5, 8, 18, 0.74) 100%),
+    radial-gradient(circle at center, transparent 46%, rgba(4, 7, 16, 0.56) 100%);
+}
+
+.artwork {
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+.artwork-main {
+  width: min(92vw, 1500px);
+  max-width: none;
+  filter:
+    drop-shadow(0 24px 40px rgba(0, 0, 0, 0.55))
+    saturate(1.08)
+    contrast(1.04);
+}
+
+.scene-overlay {
+  position: absolute;
+  left: 8vw;
+  bottom: 12vh;
+  max-width: 28rem;
+  z-index: 1;
+}
+
+.debug-panel {
+  position: absolute;
+  top: 2rem;
+  left: 2rem;
+  z-index: 3;
+  width: min(22rem, calc(100vw - 4rem));
+  padding: 1rem 1.1rem;
+  border: 1px solid rgba(154, 180, 214, 0.22);
+  border-radius: 1rem;
+  background: rgba(6, 12, 21, 0.62);
+  backdrop-filter: blur(14px);
+}
+
+.debug-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.9rem;
+}
+
+.debug-row + .debug-row {
+  margin-top: 0.55rem;
+}
+
+.debug-row span:last-child {
+  color: #cfdcf0;
+}
+
+.camera-shell {
+  position: absolute;
+  top: 2rem;
+  right: 2rem;
+  z-index: 3;
+  width: min(24rem, calc(100vw - 4rem));
+  aspect-ratio: 4 / 3;
+  border-radius: 1rem;
+  overflow: hidden;
+  border: 1px solid rgba(154, 180, 214, 0.22);
+  background: rgba(3, 8, 16, 0.7);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.28);
+}
+
+.camera-feed {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+}
+
+.face-box {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border: 2px solid #9ed0ff;
+  border-radius: 0.75rem;
+  box-shadow: 0 0 0 1px rgba(158, 208, 255, 0.2);
+  pointer-events: none;
+}
+
+.eyebrow {
+  margin: 0 0 0.75rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #9ab4d6;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.6rem, 5vw, 4.8rem);
+  line-height: 0.95;
+}
+
+.scene-copy {
+  margin: 1rem 0 0;
+  max-width: 32rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: rgba(244, 239, 231, 0.84);
+}
+
+@media (max-width: 900px) {
+  .scene-overlay {
+    left: 1.5rem;
+    right: 1.5rem;
+    bottom: 2rem;
+    max-width: none;
+  }
+
+  .debug-panel,
+  .camera-shell {
+    left: 1.5rem;
+    right: 1.5rem;
+    width: auto;
+  }
+
+  .camera-shell {
+    top: auto;
+    bottom: 12rem;
+  }
+}
